@@ -1,0 +1,19 @@
+Revision July 12, 2020
+
+installation: 
+1) Put this code into a directory "....<matlab_work>/ModVT"
+2) Put the script "goVT.m" in an appropriate path, for example the MATLAB startup directory
+3) Edit "goVT.m" for the correct path.
+
+running: From MATLAB:
+1) run seriallist to see available serial ports
+2) set VTserialname to the selected serial port e.g. VTserialname = 'COM4';
+3) run VTsetup.m
+4) run VTsetuptimer.m
+5) run start(tim); % this starts the timer object
+
+to start visual terminal:
+1) fopen(VTSER); % this opens the serial link
+
+to stop visual terminal, for example to access serial port to upload Teensy
+1) fclose(VTSER); % this closes the serial link

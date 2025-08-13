@@ -1,0 +1,42 @@
+VT specification
+
+Revision May 3, 2020
+
+VTchar_ESC = 27; % escape character
+VTchar_BIN = 1; % start generic binary packet (of bytes)
+VTchar_TXT = 2; % start generic text packet
+VTchar_MTE = 3; % MATLAB text packet: string gets evaluated with eval()
+VTchar_AUS = 4; % Array of Unsigned Shorts
+VTchar_END = 0; % end packet
+
+All packets generally have the structure of:
+ESC <packet_type> contents0 contents1 ... contentsX ESC END
+
+To send ESC as a data value, send ESC ESC when inside a packet
+
+Multi-byte values are sent little-endian unless otherwise noted
+
+BIN: Send generic binary packet
+uc0 ... ucN are bytes to be sent
+Packet structure:
+ESC BIN uc0 uc1 ... ucN ESC END
+
+TXT: Send generic text string
+char0 ... charN are chars being sent
+Packet structure:
+ESC TXT char0 ... charN ESC END
+
+MTE: Send string for MATLAB to evaluate
+char0 ... charN are characters of a string that will be evaluated as a command in MATLAB
+Packet structure:
+ESC MTE char0 char1 char2 ... charN ESC END
+
+AUS: Send array of unsigned shorts
+name0 ... name8 is an eight-byte ID. This can be a name when read in by MATLAB (spaces+alphanumeric) or it can be a generic identifier otherwise
+width0 and width1 are two bytes that define the width of the array
+the length of the array is computed automatically from the number of bytes sent
+hi0 ... hiN are the upper bytes of the short values being sent
+lo0 ... loN are the lower bytes of the short values being sent
+Packet structure:
+ESC AUS name0 ... name8 width0 width1 lo0 hi0 lo1 hi1 ... loN hiN ESC END
+
