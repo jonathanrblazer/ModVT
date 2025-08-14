@@ -28,7 +28,11 @@ else
         case VTchar_MTE % MATLAB text to evaluate
             fprintf('MTE: %s\n',VTpbuf(1:VTpbufend));
             VTes = sprintf('%s',VTpbuf(1:VTpbufend));
-            eval(VTes);
+            try
+                eval(VTes);
+            catch ME
+                fprintf('Failed to evaluate: "%s". Reason: %s\n', VTes, ME.message);
+            end
         case VTchar_AUS % Array of Unsigned Shorts
             if VTpbufend >= 7
                 VTimportAUS; % call script to import
