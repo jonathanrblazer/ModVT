@@ -1,0 +1,11 @@
+figure; 
+subplot(2,2,1); plot(profiling_timestamps - profiling_timestamps(1), profiling_acq0); 
+title('profStAcq0'); xlabel('Time (us)'); ylabel('Value'); grid on; 
+subplot(2,2,2); plot(profiling_timestamps - profiling_timestamps(1), profiling_acq1); 
+title('profStAcq1'); xlabel('Time (us)'); ylabel('Value'); grid on; 
+subplot(2,2,3); plot(profiling_timestamps - profiling_timestamps(1), profiling_acq2); 
+title('profStAcq2'); xlabel('Time (us)'); ylabel('Value'); grid on; 
+subplot(2,2,4); plot(profiling_timestamps - profiling_timestamps(1),[profiling_acq0; profiling_acq1; profiling_acq2]'); 
+title('All Profiling Variables'); xlabel('Time (us)'); ylabel('Value'); 
+legend('Acq0', 'Acq1', 'Acq2'); grid on; 
+sgtitle('Profiling Analysis');
