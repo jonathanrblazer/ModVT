@@ -26,7 +26,7 @@ else
             end
             fprintf('\n');            
         case VTchar_MTE % MATLAB text to evaluate
-            fprintf('MTE: %s\n',VTpbuf(1:VTpbufend));
+            %fprintf('MTE: %s\n',VTpbuf(1:VTpbufend));
             VTes = sprintf('%s',VTpbuf(1:VTpbufend));
             try
                 eval(VTes);
