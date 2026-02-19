@@ -1,5 +1,12 @@
-path(path,'C:\Users\Geoffrey L Barrows\Documents\MATLAB\ModVT');
-path(path,'C:\Users\Geoffrey L Barrows\Documents\MATLAB\ModVT\VTCode');
-path(path,'C:\Users\Geoffrey L Barrows\Documents\MATLAB\ModVT\InterfaceCode');
-path(path,'C:\Users\Geoffrey L Barrows\Documents\MATLAB\ModVT\UtilityFunctions');
-cd 'C:\Users\Geoffrey L Barrows\Documents\MATLAB\ModVT'
+% Determine folder where this script is located
+thisFile = mfilename('fullpath');
+baseDir  = fileparts(thisFile);
+
+% Add project folders to MATLAB path
+addpath(baseDir);
+addpath(fullfile(baseDir, 'VTCode'));
+addpath(fullfile(baseDir, 'InterfaceCode'));
+addpath(fullfile(baseDir, 'UtilityFunctions'));
+
+% Change working directory to project root
+cd(baseDir);
